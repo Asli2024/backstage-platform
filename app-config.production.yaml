@@ -54,3 +54,9 @@ catalog:
       target: ./examples/template/template.yaml
       rules:
         - allow: [Template]
+
+    # S3 bucket template
+    - type: url
+      target: https://github.com/Asli2024/templates/blob/main/templates/s3-bucket/template.yaml
+      rules:
+        - allow: [Template]

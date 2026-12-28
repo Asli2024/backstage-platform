@@ -163,10 +163,20 @@ techdocs:
     type: 'local' # Alternatives - 'googleGcs' or 'awsS3'. Read documentation for using alternatives.
 
 auth:
+  environment: development
+  experimentalExtraAllowedOrigins:
+    - http://localhost:7007
   # see https://backstage.io/docs/auth/ to learn about auth providers
   providers:
     # See https://backstage.io/docs/auth/guest/provider
     guest: {}
+    github:
+      development:
+        clientId: ${AUTH_GITHUB_CLIENT_ID}
+        clientSecret: ${AUTH_GITHUB_CLIENT_SECRET}
+        signIn:
+          resolvers:
+            - resolver: userIdMatchingUserEntityAnnotation
   # see https://backstage.io/docs/ai/mcp-actions#client-id-metadata-documents
   # to learn more about client id metadata documents
   clientIdMetadataDocuments:
@@ -189,6 +199,19 @@ catalog:
     pullRequestBranchName: backstage-integration
   rules:
     - allow: [Component, System, API, Resource, Location]
+  providers:
+    githubOrg:
+      - id: asli-aden
+        githubUrl: https://github.com
+        orgs:
+          - Asli-Aden
+        schedule:
+          initialDelay:
+            seconds: 30
+          frequency:
+            hours: 1
+          timeout:
+            minutes: 50
   locations:
     # Local example data, file locations are relative to the backend process, typically `packages/backend`
     - type: file
@@ -200,11 +223,10 @@ catalog:
       rules:
         - allow: [Template]
 
-    # Local example organizational data
-    - type: file
-      target: ../../examples/org.yaml
-      rules:
-        - allow: [User, Group]
+    - type: url               # add
+      target: https://github.com/Asli2024/templates/blob/main/templates/s3-bucket/template.yaml # add
+      rules:                    # add
+        - allow: [Template]     # add
 
     ## Uncomment these lines to add more example data
     # - type: url

@@ -54,3 +54,10 @@ e2e-test-report/
 
 # Cache
 .cache/
+
+# Local secrets
+.env.local
+*.pem
+
+# Software templates live in their own repository
+/templates/

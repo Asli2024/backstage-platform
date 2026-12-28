@@ -31,6 +31,7 @@ backend.add(import('@backstage/plugin-auth-backend-module-github-provider'));
 
 // Software catalog
 backend.add(import('@backstage/plugin-catalog-backend'));
+backend.add(import('@backstage/plugin-catalog-backend-module-github-org'));
 backend.add(
   import('@backstage/plugin-catalog-backend-module-scaffolder-entity-model'),
 );
@@ -69,3 +70,4 @@ backend.add(import('@backstage/plugin-mcp-actions-backend'));
 
 // Start the Backstage backend
 backend.start();
+

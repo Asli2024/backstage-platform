@@ -114,7 +114,7 @@ COPY --from=build --chown=node:node \
 # GitHub OAuth credentials are injected at runtime
 # using Kubernetes Secrets, not embedded in this image
 COPY --chown=node:node \
-    app-config.yaml app-config.production.yaml ./
+    app-config.yaml app-config.production.yaml app-config.github-org.yaml ./
 
 # Copy software catalog entities and templates
 # Includes the GitHub user identity configuration
@@ -125,4 +125,4 @@ COPY --chown=node:node \
 EXPOSE 7007
 
 # Start Backstage with production configuration
-CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml"]
+CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml", "--config", "app-config.github-org.yaml"]

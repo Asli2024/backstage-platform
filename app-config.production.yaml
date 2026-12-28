@@ -54,4 +54,3 @@ catalog:
       target: ./examples/template/template.yaml
       rules:
         - allow: [Template]
-

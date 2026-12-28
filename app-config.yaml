@@ -223,10 +223,10 @@ catalog:
       rules:
         - allow: [Template]
 
-    - type: url               # add
+    - type: url # add
       target: https://github.com/Asli2024/templates/blob/main/templates/s3-bucket/template.yaml # add
-      rules:                    # add
-        - allow: [Template]     # add
+      rules: # add
+        - allow: [Template] # add
 
     ## Uncomment these lines to add more example data
     # - type: url

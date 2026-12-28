@@ -70,4 +70,3 @@ backend.add(import('@backstage/plugin-mcp-actions-backend'));
 
 // Start the Backstage backend
 backend.start();
-

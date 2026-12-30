@@ -111,10 +111,14 @@ COPY --from=build --chown=node:node \
     /home/node/bundle/ ./
 
 # Copy Backstage configuration
-# GitHub OAuth credentials are injected at runtime
-# using Kubernetes Secrets, not embedded in this image
+# Credentials are injected at runtime by ECS from Secrets Manager,
+# not embedded in this image
 COPY --chown=node:node \
-    app-config.yaml app-config.production.yaml app-config.github-org.yaml ./
+    app-config.yaml app-config.production.yaml ./
+
+# RDS certificate authorities, used to verify the database connection
+ADD --chown=node:node \
+    https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem ./rds-global-bundle.pem
 
 # Copy software catalog entities and templates
 # Includes the GitHub user identity configuration
@@ -125,4 +129,4 @@ COPY --chown=node:node \
 EXPOSE 7007
 
 # Start Backstage with production configuration
-CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml", "--config", "app-config.github-org.yaml"]
+CMD ["node", "packages/backend", "--config", "app-config.yaml", "--config", "app-config.production.yaml"]

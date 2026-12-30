@@ -1,35 +1,43 @@
 app:
-  # Should be the same as backend.baseUrl when using the `app-backend` plugin.
-  baseUrl: http://localhost:7007
+  # Public HTTPS address of the load balancer, without a trailing slash
+  baseUrl: ${APP_BASE_URL}
 
 backend:
-  # Note that the baseUrl should be the URL that the browser and other clients
-  # should use when communicating with the backend, i.e. it needs to be
-  # reachable not just from within the backend host, but from all of your
-  # callers. When its value is "http://localhost:7007", it's strictly private
-  # and can't be reached by others.
-  baseUrl: http://localhost:7007
-  # The listener can also be expressed as a single <host>:<port> string. In this case we bind to
-  # all interfaces, the most permissive setting. The right value depends on your specific deployment.
+  baseUrl: ${APP_BASE_URL}
   listen: ':7007'
+  cors:
+    origin: ${APP_BASE_URL}
 
-  # config options: https://node-postgres.com/apis/client
   database:
     client: pg
     connection:
+      # IAM database authentication: tokens are signed with the ECS task role.
+      # The region is read from AWS_REGION.
+      type: rds
       host: ${POSTGRES_HOST}
       port: ${POSTGRES_PORT}
       user: ${POSTGRES_USER}
-      password: ${POSTGRES_PASSWORD}
-      # https://node-postgres.com/features/ssl
-      # you can set the sslmode configuration option via the `PGSSLMODE` environment variable
-      # see https://www.postgresql.org/docs/current/libpq-ssl.html Table 33.1. SSL Mode Descriptions (e.g. require)
-      # ssl:
-      #   ca: # if you have a CA file and want to verify it you can uncomment this section
-      #     $file: <file-path>/ca/server.crt
+      ssl:
+        ca:
+          $file: ./rds-global-bundle.pem
+
+integrations:
+  github:
+    - host: github.com
+      # Used for Asli2024: reading templates and creating repositories
+      token: ${GITHUB_TOKEN}
+      apps:
+        # Used for Asli-Aden: syncing the members who can sign in
+        - appId: ${GITHUB_APP_ID}
+          clientId: ${GITHUB_APP_CLIENT_ID}
+          clientSecret: ${GITHUB_APP_CLIENT_SECRET}
+          privateKey: ${GITHUB_APP_PRIVATE_KEY}
+          allowedInstallationOwners:
+            - Asli-Aden
 
 auth:
   environment: production
+  experimentalExtraAllowedOrigins: []
   providers:
     github:
       production:

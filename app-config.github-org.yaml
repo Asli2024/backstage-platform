@@ -1,6 +1,0 @@
-integrations:
-  github:
-    - host: github.com
-      token: ${GITHUB_TOKEN}
-      apps:
-        - $include: github-org-app-credentials.yaml
